@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "workday-job-search": {
+      "url": "https://mcp.apify.com?tools=anshumanatrey/workday-job-search",
+      "headers": {
+        "Authorization": "Bearer <YOUR_APIFY_TOKEN>"
+      }
+    }
+  }
+}

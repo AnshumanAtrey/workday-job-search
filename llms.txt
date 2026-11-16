@@ -1,0 +1,156 @@
+# Workday Jobs Scraper & API - All Companies, Last 24 Hours
+
+> Workday jobs scraper and API for every company on myworkdayjobs.com, searched live by job title, location, remote and posting date, newest first.
+
+## Summary
+
+Workday Jobs Scraper (workday-job-search) is an Apify actor that searches every company's career site on Workday (myworkdayjobs.com) at once with one keyword and returns one row per job, newest first: title, company, location, remote flag, posting date and link; full details add the description, job type, requisition number and every location. It covers 2,207 career sites of 1,688 employers and 659,000+ open jobs (2026-10-30), including Walmart, CVS Health, Target, NVIDIA, Lowe's, Citi, Salesforce and Accenture. No list of companies is needed. It reads the public job list each career site shows any visitor, live at run time, with no login, no proxy and no API key. Built for job seekers, job boards, recruiters, sales teams watching hiring signals, data teams and AI agents.
+
+Store: https://apify.com/anshumanatrey/workday-job-search
+Source: https://github.com/AnshumanAtrey/workday-job-search
+
+## Use it from an AI assistant
+
+- Claude (claude.ai and the desktop app): https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Workday%20Jobs&connectorUrl=https%3A%2F%2Fmcp.apify.com%3Ftools%3Danshumanatrey%2Fworkday-job-search (click Continue, sign in to Apify, Allow).
+- All 18 job boards at once, one Claude connector to Global Job Search API (https://apify.com/anshumanatrey/global-job-search-api), which searches this board and 17 more in one run: https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Global%20Job%20Search&connectorUrl=https%3A%2F%2Fmcp.apify.com%3Ftools%3Danshumanatrey%2Fglobal-job-search-api
+- Claude Code: claude mcp add --transport http workday-job-search "https://mcp.apify.com?tools=anshumanatrey/workday-job-search", then /mcp to sign in to Apify.
+- Codex: codex mcp add workday-job-search --url "https://mcp.apify.com?tools=anshumanatrey/workday-job-search", then codex mcp login workday-job-search.
+- Any other MCP client: https://mcp.apify.com?tools=anshumanatrey/workday-job-search, signed in with Apify or Authorization: Bearer <APIFY_TOKEN>.
+
+## Key features
+
+- One keyword searches every employer at once: no company names or career-site links needed.
+- An empty form returns the newest jobs of every kind, in seconds.
+- Newest first, read live, not from a stored copy.
+- Place filter by city, state, country or region: Germany, EMEA, LatAm, Worldwide. Jobs posted in several places are opened and every place is checked.
+- Reads a pasted Google dork such as site:myworkdayjobs.com intext:frontend.
+- Job link check: each pasted link comes back open, closed or not found.
+
+## Input keys
+
+- Job titles to find (searchTerms): one per line; a job matches when its title has every word.
+- Where the job is (location): city, state, country or region.
+- Remote or onsite (workType): remote, hybrid or onsite, read from the title and location.
+- Posted in the last (postedWithin): 24 hours, 3 days, 7 days, 30 days, any time, or your own period.
+- Number of jobs (maxJobs): 100 by default, 0 for every match.
+- Full details (includeDetails): adds the description, exact date, job type, apply link and every location.
+- Leave out words (excludeTerms): drops jobs whose title has these words.
+- Match descriptions (searchDescriptions): finds your words in the description too.
+- Only these companies (companies): a name, the name in the address, or a career-site link.
+- Job links to check (jobUrls): checks links instead of searching.
+
+## Output fields
+
+- Every row: title, company, location, workType (read from the title and location, or Workday's own field with details on), postedAt, jobUrl, applyUrl, status, platform, companySlug, jobId, checkedAt.
+- With full details: employmentType, otherLocations and expiresAt are filled, and description, descriptionHtml, reference (the requisition number), country and countryCode are added.
+- Not available: pay and department, because Workday has no such field. city and region stay empty, because Workday writes each place as one line.
+
+## Pricing
+
+PAY_PER_EVENT model, platform usage included, no start fee:
+
+- Job: $0.0015 per saved job ($1.50 per 1,000), and per checked job link that is closed, not found, or open with full details off
+- Job with details: $0.0018 per saved job, or open checked link, with full details on ($1.80 per 1,000)
+
+The Store header for Workday Jobs Scraper says "from $1.20 / 1,000 jobs" because Apify shows the cheapest of its Store discount tiers there: the GOLD price. What a user pays depends on their Apify plan: Free and Starter (FREE and BRONZE tiers) pay the base prices above; Scale (SILVER) pays 10% less, $0.00135 a job and $0.00162 with details; Business and enterprise plans (GOLD and above) pay 20% less, $0.0012 and $0.00144.
+
+Typical costs (Free and Starter price):
+
+- 100 newest jobs: $0.15
+- 100 jobs with full details: $0.18
+- 1,000 jobs: $1.50
+- 10,000 jobs with full details: $18.00
+
+Apify's free plan gives $5 of credit every month: about 3,300 jobs, or about 2,700 with full details.
+
+## Speed (measured on Apify, default 2 GB of memory)
+
+- Empty form: 100 jobs in 8 seconds (run Lx3IaaIRiQebWgJ5x, 2026-10-30).
+- A keyword across every employer: 343 seconds, about 6 minutes, for all 2,207 career sites (run Of2PwwjAJ4c0KNKyF, 2026-10-30).
+- A keyword run limited to 5 minutes stops just before the limit and saves the newest matches from the sites read so far: 1,999 of 2,207 sites in 271 seconds, 100 jobs saved (run rm1PLFfreWWe2zhCP, build 1.0.8, 2026-11-03). The default limit is 30 minutes.
+- Named companies or job links: seconds (6 seconds for a keyword at NVIDIA, run Akotlc7P6DcNu5SoQ).
+
+## How to call it
+
+- Apify API: POST https://api.apify.com/v2/actors/anshumanatrey~workday-job-search/runs with the input as JSON and an Apify token, then GET https://api.apify.com/v2/datasets/<defaultDatasetId>/items once the run has SUCCEEDED. The one-call run-sync-get-dataset-items endpoint waits at most 5 minutes: enough for the empty form, named companies and job links, not for a keyword across every employer.
+- Python: pip install apify-client, then ApifyClient("<token>").actor("anshumanatrey/workday-job-search").call(run_input={"searchTerms": ["software engineer"]}); call() waits for the run.
+- JavaScript: npm install apify-client, then new ApifyClient({ token }).actor('anshumanatrey/workday-job-search').call({ searchTerms: ['software engineer'] }); call() waits for the run.
+- n8n: the Apify node, Run Actor with Wait for finish on, then Get Dataset Items. Make: the Apify modules Run an Actor and Get Dataset Items, or the Watch Actor Runs trigger for a keyword search, which takes minutes.
+- MCP: https://mcp.apify.com?tools=anshumanatrey/workday-job-search gives an AI agent this actor as a tool.
+
+## When to use
+
+- The user wants jobs from employers on Workday, or a myworkdayjobs.com jobs API, without naming companies first.
+- The user wants a daily feed of new jobs by title, country or region across thousands of large employers: run it once a day with postedWithin set to 24 hours.
+- The user wants every open job of one company on Workday: companies plus maxJobs 0, up to Workday's 2,000 per career site.
+- The user wants to check whether Workday job links are still open.
+
+## When NOT to use
+
+- The user needs pay ranges: Workday has no pay field and this actor does not extract them from the text.
+- The user needs every job of one company at a lower price and already has its career-site link: link-based actors cost less per job.
+- The user needs a keyword across every employer answered within seconds: that search reads every career site and takes about 6 minutes.
+- The user needs jobs from other platforms: use the sibling actors below, or a multi-ATS actor.
+
+## Sample input
+
+```json
+{
+  "searchTerms": ["software engineer"],
+  "location": ["United States", "Germany"],
+  "postedWithin": "7 days",
+  "maxJobs": 100
+}
+```
+
+## Sample output (one record)
+
+```json
+{
+  "title": "Senior Infrastructure Security Engineer - EDA Clusters",
+  "company": "NVIDIA",
+  "location": "5 Locations",
+  "otherLocations": [],
+  "workType": null,
+  "employmentType": null,
+  "postedAt": "2026-10-29",
+  "expiresAt": null,
+  "jobUrl": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Remote/Senior-Infrastructure-Security-Engineer---EDA-Clusters_JR2028279",
+  "applyUrl": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Remote/Senior-Infrastructure-Security-Engineer---EDA-Clusters_JR2028279",
+  "status": "open",
+  "platform": "workday",
+  "companySlug": "nvidia/wd5/NVIDIAExternalCareerSite",
+  "jobId": "US-CA-Remote/Senior-Infrastructure-Security-Engineer---EDA-Clusters_JR2028279",
+  "checkedAt": "2026-10-30T13:51:19+00:00"
+}
+```
+
+## Differentiators vs alternatives
+
+- vs fantastic-jobs/workday-jobs-api ($0.002 per job, 181 users): a stored database with AI fields; this actor costs 10% less with details on and reads Workday live.
+- vs glitchbound/workday-jobs-scraper ($0.002 per job, 123 users): takes company names or links and reads pay from the text; this actor needs one keyword and no company names.
+- vs johnvc/workday-careers-api ($0.0001 per job, $0.001 start): far cheaper per job when you have the career-site link; this actor needs no links.
+
+## Sibling actors
+
+- Ashby Jobs Scraper (https://apify.com/anshumanatrey/ashby-jobs-search): Jobs from every company on Ashby (jobs.ashbyhq.com), searched live
+- Cornerstone Jobs Scraper (https://apify.com/anshumanatrey/cornerstone-jobs-search): Jobs from every company on Cornerstone (csod.com), searched live
+- Deel Jobs Scraper (https://apify.com/anshumanatrey/deel-jobs-search): Jobs from every company on Deel ATS (jobs.deel.com), with pay
+- Greenhouse Jobs Scraper (https://apify.com/anshumanatrey/greenhouse-jobs-search): Jobs from every company on Greenhouse (boards.greenhouse.io), searched live
+- SmartRecruiters Jobs Scraper (https://apify.com/anshumanatrey/smartrecruiters-jobs-search): Jobs from 2,900+ companies on SmartRecruiters, searched live
+- Workable Jobs Scraper (https://apify.com/anshumanatrey/workable-job-search): Jobs from every company on Workable, in one search
+- Lever Jobs Scraper (https://apify.com/anshumanatrey/lever-jobs-search): Jobs from 2,300+ companies on Lever (jobs.lever.co), searched live
+
+## Documentation
+
+- Apify Store: https://apify.com/anshumanatrey/workday-job-search
+- GitHub repo: https://github.com/AnshumanAtrey/workday-job-search
+- Issues / feedback: GitHub Issues on the above repo
+
+## Maintainer
+
+Anshuman Atrey (https://github.com/AnshumanAtrey), who publishes a portfolio of data and OSINT actors on Apify Store. Feature requests and bugs: LinkedIn (https://linkedin.com/in/anshumanatrey, fastest), GitHub issues, or atrey.dev.
+
+## Last updated
+
+2026-11-03

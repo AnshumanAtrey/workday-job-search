@@ -181,7 +181,7 @@ Workday's API reports and pages at most 2,000 jobs per career site. Newest come 
 
 ### Does it need a login or an API key?
 
-Workday Jobs Scraper needs no login, no Workday account, no proxy setting and no Workday API key. It reads the public job list each career site shows any visitor, the same Workday API the career page itself calls. Workday answers Apify's own addresses HTTP 429 (since November 2026), so on Apify a run that meets it moves to Apify Proxy by itself, at our cost, and its message says so. You need only an Apify account, and its API token when you call it from code.
+Workday Jobs Scraper needs no login, no Workday account, no proxy setting and no Workday API key. It reads the public job list each career site shows any visitor, the same Workday API the career page itself calls. Since November 2026 Workday limits (HTTP 429) the connection handshake that most Python scrapers on Apify share, so this actor connects with one of its own; a run that still meets a 429 moves to Apify Proxy by itself, at our cost, and its message says so. You need only an Apify account, and its API token when you call it from code.
 
 ### How do I call it from the Apify API?
 

@@ -4,7 +4,7 @@
 
 ## Summary
 
-Workday Jobs Scraper (workday-job-search) is an Apify actor that searches every company's career site on Workday (myworkdayjobs.com) at once with one keyword and returns one row per job, newest first: title, company, location, remote flag, posting date and link; full details add the description, job type, requisition number and every location. It covers 2,207 career sites of 1,688 employers and 659,000+ open jobs (2026-10-30), including Walmart, CVS Health, Target, NVIDIA, Lowe's, Citi, Salesforce and Accenture. No list of companies is needed. It reads the public job list each career site shows any visitor, live at run time, with no login, no proxy and no API key. Built for job seekers, job boards, recruiters, sales teams watching hiring signals, data teams and AI agents.
+Workday Jobs Scraper (workday-job-search) is an Apify actor that searches every company's career site on Workday (myworkdayjobs.com) at once with one keyword and returns one row per job, newest first: title, company, location, remote flag, posting date and link; full details add the description, job type, requisition number and every location. It covers 2,207 career sites of 1,688 employers and 659,000+ open jobs (2026-10-30), including Walmart, CVS Health, Target, NVIDIA, Lowe's, Citi, Salesforce and Accenture. No list of companies is needed. It reads the public job list each career site shows any visitor, live at run time, with no login, no proxy setting and no API key (on Apify a run limited by Workday moves to Apify Proxy by itself, at our cost). Built for job seekers, job boards, recruiters, sales teams watching hiring signals, data teams and AI agents.
 
 Store: https://apify.com/anshumanatrey/workday-job-search
 Source: https://github.com/AnshumanAtrey/workday-job-search
@@ -33,6 +33,7 @@ Source: https://github.com/AnshumanAtrey/workday-job-search
 - Remote or onsite (workType): remote, hybrid or onsite, read from the title and location.
 - Posted in the last (postedWithin): 24 hours, 3 days, 7 days, 30 days, any time, or your own period.
 - Number of jobs (maxJobs): 100 by default, 0 for every match.
+- Only new jobs (onlyNewJobs): on, a run again returns only jobs no earlier run of it delivered, so a schedule never pays for a job twice.
 - Full details (includeDetails): adds the description, exact date, job type, apply link and every location.
 - Leave out words (excludeTerms): drops jobs whose title has these words.
 - Match descriptions (searchDescriptions): finds your words in the description too.

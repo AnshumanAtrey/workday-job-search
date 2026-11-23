@@ -1,4 +1,4 @@
-"""Run Workday Jobs Scraper & API - All Companies, Last 24 Hours on Apify and print each dataset row as JSON.
+"""Run Workday Jobs Scraper & API - All Companies, ATS Careers on Apify and print each dataset row as JSON.
 
     pip install apify-client
     APIFY_TOKEN=... python run.py

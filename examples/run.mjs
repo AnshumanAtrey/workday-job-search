@@ -1,4 +1,4 @@
-// Run Workday Jobs Scraper & API - All Companies, Last 24 Hours on Apify and print each dataset row as JSON.
+// Run Workday Jobs Scraper & API - All Companies, ATS Careers on Apify and print each dataset row as JSON.
 //   npm install apify-client
 //   APIFY_TOKEN=... node run.mjs
 import { readFileSync } from 'node:fs';

@@ -2,7 +2,7 @@
 
 [![Run on Apify](https://img.shields.io/badge/Run%20on-Apify-246DFF?style=for-the-badge)](https://apify.com/anshumanatrey/workday-job-search) [![Add to Claude](https://img.shields.io/badge/Add%20to-Claude-D97757?style=for-the-badge)](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Workday%20Jobs&connectorUrl=https%3A%2F%2Fmcp.apify.com%3Ftools%3Danshumanatrey%2Fworkday-job-search) [![API examples](https://img.shields.io/badge/API-examples-24292F?style=for-the-badge)](examples)
 
-This repo is the public home of the [Workday Jobs Scraper & API - All Companies, Last 24 Hours](https://apify.com/anshumanatrey/workday-job-search) actor on Apify: its docs, API examples in [`examples/`](examples), MCP setup and issues. The actor runs on Apify; its source code is private.
+This repo is the public home of the [Workday Jobs Scraper & API - All Companies, ATS Careers](https://apify.com/anshumanatrey/workday-job-search) actor on Apify: its docs, API examples in [`examples/`](examples), MCP setup and issues. The actor runs on Apify; its source code is private.
 
 Workday jobs scraper and API: type one job title and search every company on Workday (myworkdayjobs.com) at once, live, with no list of companies needed. Get each job's title, company, location, remote flag, posting date and link, newest first. Turn on full details for the description, exact posting date, full-time or part-time, the requisition number, the apply link and every location.
 
@@ -86,6 +86,7 @@ Nothing is required. Type a job title and press Start, or press Start with the f
 | Remote or onsite (`workType`) | remote, hybrid or onsite, read from the title and location |
 | Posted in the last (`postedWithin`) | 24 hours, 3 days, 7 days, 30 days, any time, or your own period such as 48 hours |
 | Number of jobs (`maxJobs`) | How many, newest first: 100 by default, 0 for every match |
+| Only new jobs (`onlyNewJobs`) | On: a run again returns only jobs no earlier run of it delivered, so a schedule never gets or pays for a job twice. Off by default |
 | Full details (`includeDetails`) | Adds the description as text and HTML, exact date, job type, requisition number, apply link and every location |
 | Leave out words (`excludeTerms`) | Drops jobs whose title has these words, such as senior or intern |
 | Match descriptions (`searchDescriptions`) | Finds your words in the description too, not only the title |
@@ -180,7 +181,7 @@ Workday's API reports and pages at most 2,000 jobs per career site. Newest come 
 
 ### Does it need a login or an API key?
 
-Workday Jobs Scraper needs no login, no Workday account, no proxy and no Workday API key. It reads the public job list each career site shows any visitor, the same Workday API the career page itself calls. You need only an Apify account, and its API token when you call it from code.
+Workday Jobs Scraper needs no login, no Workday account, no proxy setting and no Workday API key. It reads the public job list each career site shows any visitor, the same Workday API the career page itself calls. Workday answers Apify's own addresses HTTP 429 (since November 2026), so on Apify a run that meets it moves to Apify Proxy by itself, at our cost, and its message says so. You need only an Apify account, and its API token when you call it from code.
 
 ### How do I call it from the Apify API?
 

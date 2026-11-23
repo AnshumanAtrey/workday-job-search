@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run Workday Jobs Scraper & API - All Companies, Last 24 Hours on Apify and print the dataset rows as JSON.
+# Run Workday Jobs Scraper & API - All Companies, ATS Careers on Apify and print the dataset rows as JSON.
 # Needs an Apify API token: https://console.apify.com/settings/integrations
 #   APIFY_TOKEN=... ./run.sh [input.json]
 set -euo pipefail

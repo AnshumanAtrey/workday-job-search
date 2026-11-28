@@ -1,8 +1,9 @@
-# Workday Jobs Scraper & API - All Companies, Last 24 Hours
+# Workday Jobs Scraper & API - All Companies, ATS Careers
 
 [![Run on Apify](https://img.shields.io/badge/Run%20on-Apify-246DFF?style=for-the-badge)](https://apify.com/anshumanatrey/workday-job-search) [![Add to Claude](https://img.shields.io/badge/Add%20to-Claude-D97757?style=for-the-badge)](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Workday%20Jobs&connectorUrl=https%3A%2F%2Fmcp.apify.com%3Ftools%3Danshumanatrey%2Fworkday-job-search) [![API examples](https://img.shields.io/badge/API-examples-24292F?style=for-the-badge)](examples)
 
 This repo is the public home of the [Workday Jobs Scraper & API - All Companies, ATS Careers](https://apify.com/anshumanatrey/workday-job-search) actor on Apify: its docs, API examples in [`examples/`](examples), MCP setup and issues. The actor runs on Apify; its source code is private.
+In Gemini CLI: `gemini extensions install https://github.com/AnshumanAtrey/workday-job-search` (asks for your Apify API token).
 
 Workday jobs scraper and API: type one job title and search every company on Workday (myworkdayjobs.com) at once, live, with no list of companies needed. Get each job's title, company, location, remote flag, posting date and link, newest first. Turn on full details for the description, exact posting date, full-time or part-time, the requisition number, the apply link and every location.
 

@@ -1,0 +1,21 @@
+{
+  "name": "workday-job-search",
+  "version": "1.0.0",
+  "description": "Scrape Workday jobs from every career site at once: job titles, locations, remote work, posting dates. Newest first, read live, no company list or login.",
+  "mcpServers": {
+    "workday-job-search": {
+      "httpUrl": "https://mcp.apify.com?tools=anshumanatrey/workday-job-search",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      }
+    }
+  },
+  "settings": [
+    {
+      "name": "Apify API token",
+      "envVar": "APIFY_TOKEN",
+      "sensitive": true,
+      "description": "From Apify Console, Settings, API & Integrations. Runs bill to this account."
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# Workday Jobs Scraper & API - All Companies, Last 24 Hours
+# Workday Jobs Scraper & API - All Companies, ATS Careers
 
 > Workday jobs scraper and API for every company on myworkdayjobs.com, searched live by job title, location, remote and posting date, newest first.
 

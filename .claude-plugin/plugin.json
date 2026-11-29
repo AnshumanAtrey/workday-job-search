@@ -1,0 +1,13 @@
+{
+  "name": "workday-job-search",
+  "displayName": "Workday Jobs Scraper & API - All Companies, ATS Careers",
+  "description": "Scrape Workday jobs from every career site at once: job titles, locations, remote work, posting dates. Newest first, read live, no company list or login.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Anshuman Atrey",
+    "url": "https://apify.com/anshumanatrey"
+  },
+  "homepage": "https://apify.com/anshumanatrey/workday-job-search",
+  "repository": "https://github.com/AnshumanAtrey/workday-job-search",
+  "license": "MIT"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "workday-job-search",
+  "owner": {
+    "name": "Anshuman Atrey",
+    "url": "https://apify.com/anshumanatrey"
+  },
+  "plugins": [
+    {
+      "name": "workday-job-search",
+      "source": "./",
+      "description": "Scrape Workday jobs from every career site at once: job titles, locations, remote work, posting dates. Newest first, read live, no company list or login."
+    }
+  ]
+}

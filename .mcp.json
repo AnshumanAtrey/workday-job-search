@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "workday-job-search": {
+      "type": "http",
+      "url": "https://mcp.apify.com?tools=anshumanatrey/workday-job-search"
+    }
+  }
+}
